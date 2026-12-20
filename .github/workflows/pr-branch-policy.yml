@@ -1,0 +1,40 @@
+name: PR branch policy
+
+on:
+  pull_request_target:
+    branches: [main, staging, develop]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+permissions: {}
+
+jobs:
+  branch-policy:
+    name: PR branch policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate source and target branches
+        # Use only event metadata; never check out or run PR code here.
+        run: |
+          node <<'JS'
+          const { readFileSync } = require('node:fs');
+          const { pull_request: pr } = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
+          const source = pr?.head?.ref;
+          const target = pr?.base?.ref;
+          const sourceRepo = pr?.head?.repo?.id;
+          const sameRepo = Number.isInteger(sourceRepo) && sourceRepo === pr?.base?.repo?.id;
+
+          const allowed = typeof source === 'string' && source.length > 0 && (
+            target === 'develop' ||
+            (sameRepo && target === 'staging' && source === 'develop') ||
+            (sameRepo && target === 'main' &&
+              (source === 'staging' || (source.startsWith('hotfix/') && source.length > 'hotfix/'.length)))
+          );
+
+          if (!allowed) {
+            console.error('Invalid PR route. Allowed: any branch into develop; upstream develop into staging; upstream staging or hotfix/* into main.');
+            process.exitCode = 1;
+          } else {
+            console.log('PR route allowed.');
+          }
+          JS
