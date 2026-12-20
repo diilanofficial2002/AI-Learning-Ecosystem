@@ -25,5 +25,3 @@ node init-local.mjs
 The script builds and starts the web and API containers in the background. No host npm or Python install is needed. Open the web at http://localhost:3000 and check the API at http://localhost:8000/health. Stop the local stack with `docker compose down` from the project root.
 
 See the [web and API starter](./docs/features/web-api-starter.md) for details.
-
-Rady for delete
