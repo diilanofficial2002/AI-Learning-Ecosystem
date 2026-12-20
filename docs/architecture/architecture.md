@@ -81,16 +81,17 @@ sequenceDiagram
 
 ## Repository layout
 
-The repository root is `AI-Learning-Ecosystem/`. The root documents and the docs/ paths shown below already exist. Application, infrastructure, and configuration paths are planned.
+The repository root is `AI-Learning-Ecosystem/`. The web, API, worker, AI, migration, and CI directories are scaffolded as placeholders on develop. No application services, migrations, or CI jobs are implemented by this scaffold. The root Compose and environment files and the deployment folders are also scaffolded. The Compose and environment example files contain comments only; there are no configured services, environment values, or deployment manifests.
 
 ```text
 AI-Learning-Ecosystem/
 ├── README.md
-├── AGENTS.md                         # planned: shared coding-agent rules
+├── AGENTS.md                         # shared coding-agent rules
 ├── docs/
 │   ├── index.md
 │   ├── architecture/architecture.md
 │   └── guides/ (development-workflow.md, documentation-guidelines.md)
+│   └── features/features-index.md
 ├── apps/
 │   ├── web/                          # Next.js and TypeScript
 │   │   ├── src/                      # pages, shared UI and API client
@@ -109,8 +110,8 @@ AI-Learning-Ecosystem/
 │   └── workflows/                    # CI checks
 ├── deploy/
 │   └── k8s/                          # reserved for later; not needed for local MVP work
-├── compose.yaml                      # planned: local service wiring
-└── .env.example                     # configuration names and non-secret examples
+├── compose.yaml                      # local Compose scaffold; no services yet
+└── .env.example                     # placeholder for local environment variables
 ```
 
 | Put it here | What belongs there |

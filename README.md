@@ -1,5 +1,7 @@
 # AI Learning Ecosystem
 
+**Start here:** [Project documentation](./docs/index.md) for the architecture, development workflow, and writing guidelines.
+
 AI Learning Ecosystem helps instructors see what students did not understand after class and use that feedback to plan the next lesson. The project will start within a single academic program.
 
 ## What the platform is designed to do

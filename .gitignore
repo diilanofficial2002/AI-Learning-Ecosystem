@@ -4,8 +4,11 @@
 !.env.example
 !.env.*.example
 
-# Obsidian vault settings
-/docs/.obsidian/
+# Obsidian: share Graph View presets only
+/.obsidian/*
+!/.obsidian/graph.json
+/docs/.obsidian/*
+!/docs/.obsidian/graph.json
 
 # Node.js and Next.js
 node_modules/
