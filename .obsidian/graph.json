@@ -8,39 +8,39 @@
   "collapse-color-groups": false,
   "colorGroups": [
     {
+      "query": "path:/^docs\\/index\\.md$/",
       "color": {
         "a": 1,
         "rgb": 16730022
-      },
-      "query": "path:/^docs\\/index\\.md$/"
+      }
     },
     {
+      "query": "path:\"docs/architecture/\"",
       "color": {
         "a": 1,
         "rgb": 4426751
-      },
-      "query": "path:\"docs/architecture/\""
+      }
     },
     {
+      "query": "path:\"docs/guides/\"",
       "color": {
         "a": 1,
         "rgb": 16749099
-      },
-      "query": "path:\"docs/guides/\""
+      }
     },
     {
+      "query": "path:\"docs/features/\"",
       "color": {
         "a": 1,
         "rgb": 7986741
-      },
-      "query": "path:\"docs/features/\""
+      }
     },
     {
+      "query": "path:/.+/",
       "color": {
         "a": 1,
         "rgb": 12285183
-      },
-      "query": "path:/.+/"
+      }
     }
   ],
   "collapse-display": true,
