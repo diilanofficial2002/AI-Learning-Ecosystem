@@ -25,7 +25,7 @@ The [PR branch policy check](../../.github/workflows/pr-branch-policy.yml) repor
 | `staging` | `develop` in this repository. |
 | `main` | `staging` or `hotfix/<short-name>` in this repository. |
 
-A fork branch named `develop`, `staging`, or `hotfix/...` does not qualify for a promotion. The workflow runs from trusted repository configuration, has no token permissions, and never checks out PR code. It reports a failing check, but it does not prevent opening a PR. To enforce merging only on a passing result, roll out the workflow to the default branch and configure and verify the required check on `main` and `staging`. Direct pushes are controlled separately by branch protection.
+A fork branch named `develop`, `staging`, or `hotfix/...` does not qualify for a promotion. The workflow runs on pull request events, has no token permissions, and does not check out PR code. This check is advisory: review any PR that changes the workflow itself. It reports a failing check, but it does not prevent opening a PR. To enforce merging only on a passing result, roll out the workflow to the default branch and configure and verify the required check on `main` and `staging`. Direct pushes are controlled separately by branch protection.
 
 ## 1. Pick up an Issue
 
