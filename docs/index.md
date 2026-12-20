@@ -2,6 +2,13 @@
 
 Start here when exploring the repository or when asking an AI coding agent to work on it.
 
+## Product
+
+Discussion only. These notes can change and are not approved implementation requirements. Coding agents should skip this section unless the requesting developer explicitly asks them to work with these notes.
+
+- [Project overview](./product/project-overview.md): purpose, intended users, MVP scope, and current implementation.
+- [Product ideas](./product/product-ideas.md): discussion notes, release checkpoints, and open decisions.
+
 ## System
 
 - [Architecture](./architecture/architecture.md): system boundaries, how a quiz moves through the system, and the open decisions for the MVP.

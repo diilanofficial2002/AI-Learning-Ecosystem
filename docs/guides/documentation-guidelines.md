@@ -10,6 +10,7 @@ Start at the [docs index](../index.md). These rules apply to contributors and co
 | Component README, such as apps/web/README.md | How to run and test that component, a short folder map, and links to deeper docs. |
 | docs/features/ | One page per feature, including features that span the web, API, and AI service. Use lowercase kebab-case names such as assignment-submission.md. |
 | [Architecture](../architecture/architecture.md) | System-wide boundaries, responsibilities, and design decisions. |
+| [docs/product/](../product/project-overview.md) | Product purpose, intended users, MVP scope, and ideas still under discussion. |
 | docs/guides/ | Team practices, including development workflow and these documentation rules. |
 
 Update the existing page before creating a new one. Do not duplicate feature details in component READMEs or write a separate page for every source file.
