@@ -35,5 +35,7 @@ For every local commit, review the documentation and links affected by that comm
 ### Required check before pushing a completed feature
 
 1. Get explicit approval to push from the developer directing the agent. Approval is for the agreed remote branch and work only; see the [push approval rules](./development-workflow.md#local-commits-and-push-approval).
-2. After approval and before pushing, check that the feature page and related links reflect the completed code and that any required updates are committed.
+2. After approval and before pushing, double-check the docs against the code in the outgoing commits:
+   - **Content:** Confirm that the feature note describes the implemented behavior and that the required doc updates are committed.
+   - **Connections:** Follow the documentation index (and the feature index when applicable) to the affected note. From the note, follow the links or exact repo-relative paths to the correct implementation and tests. Check that the relevant component README links back to the feature note. Verify each destination exists and is still the right one, especially after renaming or moving files. Do not add pointers to files that do not exist yet.
 3. If anything is missing or stale, update it, verify the links, and commit the docs locally before pushing. Do not push the completed feature without its current docs. If the docs commit was not covered by the developer's approval, show the updated commit list and confirm before pushing.
