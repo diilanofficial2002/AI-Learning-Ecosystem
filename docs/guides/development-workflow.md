@@ -82,3 +82,9 @@ When GitHub Actions is configured, it runs the configured checks, including unit
 ## Deploy folder advisory check
 
 The [Deploy folder check](../../.github/workflows/deploy-folder-check.yml) runs when a pull request targets develop. It reports a failed check if a PR opened by anyone other than diilanofficial2002 changes deploy/, including files renamed into or out of that directory. It uses the PR opener's GitHub account, not individual commit authors. It does not deploy, require approval, or block merges by itself. Leave it optional in branch settings. The workflow reads changed-file metadata only and does not run code from the PR. If PRs come from a private fork, allow read-only fork PR workflows in the repository's Actions settings.
+
+## Shared PR CI
+
+[Project CI](../../.github/workflows/ci.yml) runs when a pull request targets develop, including when new commits are pushed to that PR. It checks the proposed merge for whitespace errors and runs web unit tests once the web app exists. The initial web PR must include package.json, package-lock.json, actual unit tests, and a non-watch npm test script in apps/web. CI uses Node.js 22, npm ci, then npm test. Contributors do not need to edit the workflow for each new test. Until the web app exists, the run summary explicitly says that no web tests ran.
+
+API and AI Service test jobs will be added when those components have working test commands. This CI does not deploy or change branch protection settings.

@@ -1,0 +1,73 @@
+name: Project CI
+
+on:
+  pull_request:
+    branches: [develop]
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  repository-checks:
+    name: Repository checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check PR whitespace
+        run: git diff --check HEAD^1 HEAD
+
+  web-tests:
+    name: Web unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check web test setup
+        id: web
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+
+          web = Path("apps/web")
+          manifest = web / "package.json"
+          if not manifest.is_file():
+              tracked = subprocess.check_output(["git", "ls-files", "-z", "--", "apps/web"]).split(b"\0")
+              real_files = [name for name in tracked if name and name.rsplit(b"/", 1)[-1].lower() not in {b"readme.md", b".gitkeep"}]
+              if real_files:
+                  raise SystemExit("Web files exist, but apps/web/package.json is missing.")
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                  print("**Web tests not run:** the web app is still a documentation-only scaffold.", file=summary)
+          else:
+              if not (web / "package-lock.json").is_file():
+                  raise SystemExit("Commit apps/web/package-lock.json so CI can run npm ci.")
+              test = json.loads(manifest.read_text(encoding="utf-8")).get("scripts", {}).get("test", "")
+              if not test.strip() or "no test specified" in test.lower() or "passwithnotests" in test.lower():
+                  raise SystemExit("Define a real, non-watch npm test script in apps/web/package.json.")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                  print("ready=true", file=output)
+          PY
+      - uses: actions/setup-node@v7
+        if: steps.web.outputs.ready == 'true'
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Install web dependencies
+        if: steps.web.outputs.ready == 'true'
+        working-directory: apps/web
+        run: npm ci
+      - name: Run web unit tests
+        if: steps.web.outputs.ready == 'true'
+        working-directory: apps/web
+        env:
+          CI: 'true'
+        run: npm test
