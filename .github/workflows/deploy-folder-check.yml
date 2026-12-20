@@ -1,0 +1,61 @@
+name: Deploy folder check
+
+on:
+  pull_request:
+    branches: [develop]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  deploy-folder-check:
+    name: Deploy folder (advisory)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Review changed paths
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from urllib.parse import quote
+          from urllib.request import Request, urlopen
+
+          pr = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))["pull_request"]
+          if pr["user"]["login"].casefold() == "diilanofficial2002":
+              print("Deploy folder changes are allowed for this PR author.")
+              raise SystemExit(0)
+
+          api = os.environ["GITHUB_API_URL"]
+          repo = quote(os.environ["GITHUB_REPOSITORY"], safe="/")
+          number = int(pr["number"])
+          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"}
+          paths = set()
+          seen = 0
+          for page in range(1, 31):
+              request = Request(f"{api}/repos/{repo}/pulls/{number}/files?per_page=100&page={page}", headers=headers)
+              with urlopen(request, timeout=15) as response:
+                  files = json.load(response)
+              seen += len(files)
+              for item in files:
+                  for key in ("filename", "previous_filename"):
+                      name = item.get(key, "")
+                      if name == "deploy" or name.startswith("deploy/"):
+                          paths.add(name)
+              if len(files) < 100:
+                  break
+
+          if paths:
+              print("::error::This PR changes deploy/. Please remove those changes or coordinate with the maintainer. This check is advisory.")
+              for name in sorted(paths):
+                  print("  " + json.dumps(name, ensure_ascii=True))
+              raise SystemExit(1)
+          if seen < pr["changed_files"]:
+              print("::error::GitHub did not return every changed file. Check deploy/ manually.")
+              raise SystemExit(1)
+          print("No deploy/ changes detected.")
+          PY
