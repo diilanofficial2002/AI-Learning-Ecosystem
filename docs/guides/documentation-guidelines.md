@@ -18,7 +18,7 @@ Update the existing page before creating a new one. Do not duplicate feature det
 
 - Who uses the feature and what they can do.
 - The main user flow and how data moves between the components involved.
-- The key source paths, relevant tests, and what each is responsible for. Use relative Markdown links where the destination is inside the vault. For files outside a docs-only vault, list their exact repo-relative paths so agents can open them directly. Do not write a separate note for every function.
+- Include exact repo-relative paths to the key source and test files and explain their responsibilities. Link to them where the renderer supports it. Do not write a separate note for every function.
 - How to verify the behavior, including important edge cases or limits. Separate implemented behavior from future plans.
 
 ## Link pages for GitHub and Obsidian
@@ -26,7 +26,7 @@ Update the existing page before creating a new one. Do not duplicate feature det
 - Use standard relative Markdown links, not wiki links or absolute paths on your computer. From a feature page inside docs/features/, use `[Architecture](../architecture/architecture.md)`, for example.
 - Add each feature page to the [feature index](../features/features-index.md). Link to that note from the relevant component README as soon as the links are useful.
 - Link directly to related pages where it helps the reader. Check that every new or changed link points to an existing file and that its case matches.
-- See the [Graph View color guide](./obsidian-graph.md) to group new notes and link features to code. Share only the approved graph.json presets; keep all other Obsidian settings local.
+- See the [Graph View color guide](./obsidian-graph.md) to group new notes and link features to code. Use only the project-root vault. Share only the root graph.json preset; keep all other Obsidian settings local.
 
 ## Include docs in the same pull request
 

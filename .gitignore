@@ -7,8 +7,7 @@
 # Obsidian: share Graph View presets only
 /.obsidian/*
 !/.obsidian/graph.json
-/docs/.obsidian/*
-!/docs/.obsidian/graph.json
+/docs/.obsidian/
 
 # Node.js and Next.js
 node_modules/

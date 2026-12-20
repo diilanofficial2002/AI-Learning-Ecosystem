@@ -19,7 +19,7 @@ Start here when exploring the repository or when asking an AI coding agent to wo
 
 ## Repository entry points
 
-These links open in GitHub or when the project root is the Obsidian vault. With docs/ as the vault, use the paths to locate files in the repository.
+These links work in GitHub and in Obsidian when the project root is opened as the vault.
 
 - [Project README](../README.md)
 - [Web](../apps/web/README.md): UI, API client, and web tests.
