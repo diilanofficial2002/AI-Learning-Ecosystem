@@ -1,4 +1,4 @@
-name: Deploy folder check
+name: Maintainer paths check
 
 on:
   pull_request:
@@ -9,8 +9,8 @@ permissions:
   pull-requests: read
 
 jobs:
-  deploy-folder-check:
-    name: Deploy folder (advisory)
+  maintainer-paths-check:
+    name: Maintainer folders (advisory)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -27,7 +27,7 @@ jobs:
 
           pr = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))["pull_request"]
           if pr["user"]["login"].casefold() == "diilanofficial2002":
-              print("Deploy folder changes are allowed for this PR author.")
+              print("Maintainer folder changes are allowed for this PR author.")
               raise SystemExit(0)
 
           api = os.environ["GITHUB_API_URL"]
@@ -44,18 +44,18 @@ jobs:
               for item in files:
                   for key in ("filename", "previous_filename"):
                       name = item.get(key, "")
-                      if name == "deploy" or name.startswith("deploy/"):
+                      if name.split("/", 1)[0] in {"deploy", ".github"}:
                           paths.add(name)
               if len(files) < 100:
                   break
 
           if paths:
-              print("::error::This PR changes deploy/. Please remove those changes or coordinate with the maintainer. This check is advisory.")
+              print("::error::This PR changes deploy/ or .github/. Please remove those changes or coordinate with the maintainer. This check is advisory.")
               for name in sorted(paths):
                   print("  " + json.dumps(name, ensure_ascii=True))
               raise SystemExit(1)
           if seen < pr["changed_files"]:
-              print("::error::GitHub did not return every changed file. Check deploy/ manually.")
+              print("::error::GitHub did not return every changed file. Check deploy/ and .github/ manually.")
               raise SystemExit(1)
-          print("No deploy/ changes detected.")
+          print("No changes to deploy/ or .github/ detected.")
           PY

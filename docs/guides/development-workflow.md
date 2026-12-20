@@ -79,9 +79,9 @@ Replace the example path and branch name with your own. In GitHub, set **base: d
 
 When GitHub Actions is configured, it runs the configured checks, including unit tests, on PR updates. If a check fails, read its log, fix the issue on the same feature branch, and push again. Merge only after review and the required checks pass. The project lead coordinates the later promotion steps.
 
-## Deploy folder advisory check
+## Maintainer folders advisory check
 
-The [Deploy folder check](../../.github/workflows/deploy-folder-check.yml) runs when a pull request targets develop. It reports a failed check if a PR opened by anyone other than diilanofficial2002 changes deploy/, including files renamed into or out of that directory. It uses the PR opener's GitHub account, not individual commit authors. It does not deploy, require approval, or block merges by itself. Leave it optional in branch settings. The workflow reads changed-file metadata only and does not run code from the PR. If PRs come from a private fork, allow read-only fork PR workflows in the repository's Actions settings.
+The [Maintainer paths check](../../.github/workflows/deploy-folder-check.yml) runs when a pull request targets develop. It reports a failed check if a PR opened by anyone other than diilanofficial2002 changes deploy/ or .github/, including files renamed into or out of either directory. It uses the PR opener's GitHub account, not individual commit authors. It does not deploy, require approval, or block merges by itself. Leave it optional in branch settings. Review changes to the check itself directly: a PR can change the pull_request workflow that evaluates it. The workflow reads changed-file metadata only and does not run code from the PR. If PRs come from a private fork, allow read-only fork PR workflows in the repository's Actions settings.
 
 ## Shared PR CI
 
