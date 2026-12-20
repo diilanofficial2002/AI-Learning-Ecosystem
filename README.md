@@ -13,3 +13,15 @@ AI Learning Ecosystem helps instructors see what students did not understand aft
 ## Project status
 
 Early development. This README describes the intended features; they are not available yet.
+
+## Local starter
+
+Open Docker Desktop and wait until the engine is running. With Node.js 22 or later installed, run one command from the project root:
+
+```sh
+node init-local.mjs
+```
+
+The script builds and starts the web and API containers in the background. No host npm or Python install is needed. Open the web at http://localhost:3000 and check the API at http://localhost:8000/health. Stop the local stack with `docker compose down` from the project root.
+
+See the [web and API starter](./docs/features/web-api-starter.md) for details.

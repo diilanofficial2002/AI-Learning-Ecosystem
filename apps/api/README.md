@@ -1,5 +1,5 @@
 # Application API
 
-Reserved for FastAPI routes and business rules in app/, background grading in worker/, and tests in tests/. This service owns permissions, submissions, and grade release. No API or worker runtime is configured yet.
+The FastAPI starter exposes only `GET /health`, which returns HTTP 200 with `{"status":"ok"}`. This is a liveness check, not a check of a database or AI service.
 
-See the [MVP architecture](../../docs/architecture/architecture.md).
+See the [starter notes](../../docs/features/web-api-starter.md) for Docker instructions. To run the API test later, use Python 3.12 in a virtual environment and run `python -m pip install -r requirements-dev.txt` followed by `python -m unittest discover -s tests` from this folder.
