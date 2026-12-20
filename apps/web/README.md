@@ -1,9 +1,9 @@
 # Web application
 
-Reserved for the Next.js and TypeScript frontend. Add UI and the API client under src/, and web tests under tests/. The browser talks to the application API only. No web runtime is configured yet.
+The Next.js and TypeScript starter serves a simple home page. It does not call the API or the AI Service.
 
-See the [MVP architecture](../../docs/architecture/architecture.md).
+See the [starter notes](../../docs/features/web-api-starter.md) for Docker instructions. To run locally later, use Node.js 22 and run `npm install` and `npm run dev` from this folder.
 
 ## Unit tests in CI
 
-Use Node.js 22 and npm. When introducing the web app, commit package.json, package-lock.json, and real tests under tests/. Set the npm test script to run once and exit, failing when no tests run. [Project CI](../../docs/guides/development-workflow.md#shared-pr-ci) runs npm ci and npm test for pull requests targeting develop.
+Run `npm test` here after installing dependencies. The first install generates `package-lock.json`; review and commit it before opening a PR so [Project CI](../../docs/guides/development-workflow.md#shared-pr-ci) can run `npm ci` and the web test.

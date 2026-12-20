@@ -81,7 +81,7 @@ sequenceDiagram
 
 ## Repository layout
 
-The repository root is `AI-Learning-Ecosystem/`. The web, API, worker, AI, migration, and CI directories are scaffolded as placeholders on develop. No application services, migrations, or CI jobs are implemented by this scaffold. The root Compose and environment files and the deployment folders are also scaffolded. The Compose and environment example files contain comments only; there are no configured services, environment values, or deployment manifests.
+The repository root is `AI-Learning-Ecosystem/`. The web homepage and API liveness endpoint are implemented as a local starter and wired for Docker Compose. See the [starter feature note](../features/web-api-starter.md). Worker, AI, migrations, and deployment remain outside the runnable starter. The environment example is a placeholder.
 
 ```text
 AI-Learning-Ecosystem/

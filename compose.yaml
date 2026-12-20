@@ -1,1 +1,18 @@
-# Placeholder for the local Docker Compose configuration. No services are configured.
+name: ai-learning-ecosystem
+
+services:
+  web:
+    build: ./apps/web
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  api:
+    build: ./apps/api
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=3).read()"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+      start_period: 10s

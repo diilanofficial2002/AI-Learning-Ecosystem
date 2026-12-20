@@ -8,38 +8,73 @@
   "collapse-color-groups": false,
   "colorGroups": [
     {
-      "query": "path:/^docs\\/index\\.md$/",
+      "query": "path:/^(docs\\/index\\.md|README\\.md)$/",
       "color": {
         "a": 1,
         "rgb": 16730022
       }
     },
     {
-      "query": "path:\"docs/architecture/\"",
+      "query": "path:/^docs\\/architecture\\//",
       "color": {
         "a": 1,
         "rgb": 4426751
       }
     },
     {
-      "query": "path:\"docs/guides/\"",
+      "query": "path:/^docs\\/guides\\//",
       "color": {
         "a": 1,
         "rgb": 16749099
       }
     },
     {
-      "query": "path:\"docs/features/\"",
+      "query": "path:/^docs\\/features\\//",
       "color": {
         "a": 1,
         "rgb": 7986741
       }
     },
     {
-      "query": "path:/.+/",
+      "query": "path:/^apps\\/web\\//",
+      "color": {
+        "a": 1,
+        "rgb": 1497589
+      }
+    },
+    {
+      "query": "path:/^apps\\/api\\//",
+      "color": {
+        "a": 1,
+        "rgb": 16732248
+      }
+    },
+    {
+      "query": "path:/^services\\/ai\\//",
+      "color": {
+        "a": 1,
+        "rgb": 16766011
+      }
+    },
+    {
+      "query": "path:/^db\\//",
+      "color": {
+        "a": 1,
+        "rgb": 54947
+      }
+    },
+    {
+      "query": "path:/^(deploy|\\.github)\\//",
       "color": {
         "a": 1,
         "rgb": 12285183
+      }
+    },
+    {
+      "query": "path:/^AGENTS\\.md$/",
+      "color": {
+        "a": 1,
+        "rgb": 16749099
       }
     }
   ],
@@ -53,6 +88,6 @@
   "repelStrength": 10,
   "linkStrength": 1,
   "linkDistance": 250,
-  "scale": 1,
+  "scale": 0.1433610192729506,
   "close": true
 }
